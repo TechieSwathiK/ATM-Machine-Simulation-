@@ -1,0 +1,335 @@
+Project features
+1. PIN verification
+2. Check account balance
+3. Cash withdrawal
+4. Cash deposit
+5. Change ATM PIN
+6. Mini statement
+7. Exit
+
+Concepts used : 
+1. Variables	- PIN and balance
+2. Functions	- Deposit and withdrawal
+3. If-else	- PIN verification
+4. While loop	- ATM menu
+5. Lists -	Transaction history
+6. Global variables	- Updating balance
+7. Exception - handling	Invalid inputs
+
+
+ATM Machine Using Python – Step-by-Step Coding Procedure
+
+
+
+Each step includes the Python code, explanation and purpose .
+
+Step 1: Create a Python file
+1. Open Visual Studio Code.
+2. Create a folder named ATM_Machine.
+3. Create a Python file named atm_machine.py.
+4. Start writing the code.
+
+Step 2: Initialize ATM details
+First, create variables to store the account details.
+
+Code:
+# ATM Account Details
+
+account_holder = "Student"
+pin = "1234"
+balance = 10000
+transactions = []
+
+
+Explanation:
+- account_holder stores the account holder's name.
+- pin stores the ATM PIN.
+- balance stores the available account balance.
+- transactions stores deposit and withdrawal records.
+Step 3: Create PIN verification function
+The ATM should verify the PIN before allowing the user to access the menu.
+
+Code:
+# PIN Verification
+
+def verify_pin():
+
+    attempts = 3
+
+    while attempts > 0:
+
+        entered_pin = input("Enter your ATM PIN: ")
+
+        if entered_pin == pin:
+            print("Login Successful!")
+            return True
+
+        else:
+            attempts -= 1
+            print("Incorrect PIN!")
+            print("Attempts remaining:", attempts)
+
+    print("ATM session locked!")
+    return False
+
+
+Explanation:
+1. Define a function called verify_pin().
+2. Allow three attempts.
+3. Ask the user to enter the PIN.
+4. Compare the entered PIN with the stored PIN.
+5. If correct, allow access.
+6. If incorrect, reduce the number of attempts.
+Step 4: Create Check Balance function
+This function displays the current account balance.
+
+Code:
+# Check Account Balance
+
+def check_balance():
+
+    print("Available Balance: Rs.", balance)
+
+
+Explanation:
+- Define the check_balance() function.
+- Retrieve the current balance.
+- Display the available amount.
+Step 5: Create Cash Withdrawal function
+This function allows users to withdraw money.
+
+Code:
+# Cash Withdrawal
+
+def withdraw_money():
+
+    global balance
+
+    amount = float(input("Enter withdrawal amount: "))
+
+    if amount <= 0:
+        print("Enter a valid amount!")
+
+    elif amount > balance:
+        print("Insufficient Balance!")
+
+    else:
+        balance = balance - amount
+
+        transactions.append(
+            "Withdrawn: Rs." + str(amount)
+        )
+
+        print("Please collect your cash.")
+        print("Remaining Balance:", balance)
+
+
+Explanation:
+1. Ask the user to enter the withdrawal amount.
+2. Check whether the amount is positive.
+3. Check whether sufficient balance is available.
+4. Deduct the amount from the balance.
+5. Store the transaction in the list.
+6. Display the remaining balance.
+Step 6: Create Cash Deposit function
+This function allows users to deposit money.
+
+Code:
+# Cash Deposit
+
+def deposit_money():
+
+    global balance
+
+    amount = float(input("Enter deposit amount: "))
+
+    if amount <= 0:
+        print("Enter a valid amount!")
+
+    else:
+        balance = balance + amount
+
+        transactions.append(
+            "Deposited: Rs." + str(amount)
+        )
+
+        print("Money deposited successfully!")
+        print("Updated Balance:", balance)
+
+
+Explanation:
+1. Ask the user to enter the deposit amount.
+2. Validate the amount.
+3. Add the amount to the existing balance.
+4. Save the transaction.
+5. Display the updated balance.
+Step 7: Create Change ATM PIN function
+This function allows users to change their existing PIN.
+
+Code:
+# Change ATM PIN
+
+def change_pin():
+
+    global pin
+
+    old_pin = input("Enter current PIN: ")
+
+    if old_pin == pin:
+
+        new_pin = input("Enter new 4-digit PIN: ")
+
+        if len(new_pin) == 4 and new_pin.isdigit():
+
+            pin = new_pin
+
+            print("PIN changed successfully!")
+
+        else:
+            print("PIN must contain exactly 4 digits!")
+
+    else:
+        print("Incorrect current PIN!")
+
+
+Explanation:
+1. Ask the user to enter the current PIN.
+2. Verify the existing PIN.
+3. Ask for a new four-digit PIN.
+4. Check whether the new PIN contains exactly four digits.
+5. Update the PIN.
+Step 8: Create Mini Statement function
+This function displays the transaction history.
+
+Code:
+# Mini Statement
+
+def mini_statement():
+
+    print("\n------ MINI STATEMENT ------")
+
+    if len(transactions) == 0:
+
+        print("No transactions available.")
+
+    else:
+
+        for transaction in transactions:
+
+            print(transaction)
+
+    print("----------------------------")
+
+    print("Current Balance:", balance)
+
+
+Explanation:
+1. Display the Mini Statement heading.
+2. Check whether transactions are available.
+3. Use a for loop to display each transaction.
+4. Display the current account balance.
+Step 9: Create ATM Main Menu
+Now combine all the functions into a menu-driven application.
+
+Code:
+# ATM Main Menu
+
+def atm_menu():
+
+    while True:
+
+        print("\n====== ATM MENU ======")
+
+        print("1. Check Balance")
+        print("2. Withdraw Money")
+        print("3. Deposit Money")
+        print("4. Change PIN")
+        print("5. Mini Statement")
+        print("6. Exit")
+
+        choice = input("Select your option: ")
+
+        if choice == "1":
+
+            check_balance()
+
+        elif choice == "2":
+
+            withdraw_money()
+
+        elif choice == "3":
+
+            deposit_money()
+
+        elif choice == "4":
+
+            change_pin()
+
+        elif choice == "5":
+
+            mini_statement()
+
+        elif choice == "6":
+
+            print("Thank you for using Python ATM!")
+            break
+
+        else:
+
+            print("Invalid option! Please try again.")
+
+
+Explanation:
+- while True keeps the ATM menu running.
+- if-elif checks the selected option.
+- Each option calls its corresponding function.
+- break terminates the menu when the user selects Exit.
+Step 10: Start the ATM application
+Finally, call the PIN verification function and start the ATM menu.
+
+Code:
+# Start ATM Application
+
+print("WELCOME TO PYTHON ATM")
+
+if verify_pin():
+
+    atm_menu()
+
+else:
+
+    print("Access Denied!")
+
+
+Explanation:
+1. Display the welcome message.
+2. Call the PIN verification function.
+3. If the PIN is correct, open the ATM menu.
+4. Otherwise, deny access.
+Step 11: Complete program execution
+After writing all ten steps, save the code in the same atm_machine.py file.
+
+Run the program using:
+python atm_machine.py
+
+
+Expected output
+WELCOME TO PYTHON ATM
+Enter your ATM PIN: 1234
+
+Login Successful!
+
+====== ATM MENU ======
+
+1. Check Balance
+2. Withdraw Money
+3. Deposit Money
+4. Change PIN
+5. Mini Statement
+6. Exit
+
+Select your option: 1
+
+Available Balance: Rs. 10000
+
+
